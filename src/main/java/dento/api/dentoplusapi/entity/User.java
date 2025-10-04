@@ -1,4 +1,4 @@
-package dento.api.dentoplusapi.entidades;
+package dento.api.dentoplusapi.entity;
 
 
 import jakarta.persistence.Entity;

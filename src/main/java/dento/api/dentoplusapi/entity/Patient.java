@@ -1,9 +1,6 @@
-package dento.api.dentoplusapi.entidades;
+package dento.api.dentoplusapi.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import lombok.Data;
 
 import java.util.Date;
@@ -21,4 +18,8 @@ public class Patient {
     private String email;
     private String address;
     private Date createdAt;
+    private String cedula;
+    private String numeroSeguro;
+    @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    private Seguro Aseguradora;
 }

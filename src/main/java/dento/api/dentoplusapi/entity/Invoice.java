@@ -1,21 +1,18 @@
-package dento.api.dentoplusapi.entidades;
+package dento.api.dentoplusapi.entity;
 
 import jakarta.persistence.*;
 import lombok.Data;
 
-import java.util.Date;
-
 @Entity
 @Data
-public class Audit_log {
+public class Invoice {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     @ManyToOne(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private Patient patient;
-    private String action;
-    private String entity;
-    private Long entity_id;
-    private Date created;
-
+    private float total;
+    private float paid_amount;
+    private String status; //pending, paid, partial, cancelled
+    private String description;
 }
